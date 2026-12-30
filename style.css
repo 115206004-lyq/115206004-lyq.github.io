@@ -1,0 +1,160 @@
+/* 基本重設與變數 */
+:root {
+  --primary: #5c4033;       /* 咖啡深棕 */
+  --primary-light: #8d6e63; /* 暖棕 */
+  --bg: #f8f5f2;            /* 奶泡米白 */
+  --card-bg: #ffffff;
+  --text: #2e2622;
+  --text-muted: #6b5e57;
+  --border: #e2d9d2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 頁首 Hero 區塊 */
+.hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 64px 0;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.92;
+  margin-bottom: 24px;
+}
+
+/* 按鈕樣式 */
+.btn {
+  display: inline-block;
+  background-color: #fff;
+  color: var(--primary);
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.btn-secondary {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* 內容卡片 */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(46, 38, 34, 0.05);
+}
+
+.card h2 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.card ul {
+  padding-left: 22px;
+}
+
+.card li {
+  margin-bottom: 8px;
+}
+
+/* 表格樣式 */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: #f1ebe6;
+  color: var(--primary);
+}
+
+/* 圖片與下載區塊 */
+.figure-box {
+  margin: 18px 0;
+  text-align: center;
+}
+
+.figure-box img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.figure-box figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.download-box {
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* 頁尾 */
+.footer {
+  text-align: center;
+  padding: 24px 0 36px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+  .card {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 輔助學習實驗：咖啡廳排隊等待時間與中央極限定理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>AI 輔助學習實驗</h1>
+      <p class="subtitle">透過 Python 模擬咖啡廳顧客排隊等待時間，驗證中央極限定理（CLT）</p>
+      <a href="#experiment" class="btn">查看實驗內容</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="card">
+      <h2>實驗簡介</h2>
+      <p>
+        本實驗旨在結合 AI 輔助程式開發與統計學概念，模擬咖啡廳顧客排隊等待時間（假設服從平均為
+        <strong>5 分鐘</strong>的右偏指數分配）。透過改變每組抽樣人數（n = 5, 15, 30）並各重複
+        <strong>1,000 組</strong>，觀察「樣本平均數分配」的形狀變化。
+      </p>
+    </section>
+
+    <section id="experiment" class="card">
+      <h2>實驗設計與參數</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>設定值</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>母體分配</td>
+              <td>指數分配 (Exponential)</td>
+              <td>右偏分配，平均數 μ = 5 分鐘，標準差 σ = 5 分鐘</td>
+            </tr>
+            <tr>
+              <td>樣本數 (n)</td>
+              <td>5、15、30 人</td>
+              <td>比較不同樣本大小對平均數分配的影響</td>
+            </tr>
+            <tr>
+              <td>重複次數</td>
+              <td>各 1,000 組</td>
+              <td>每種樣本數皆獨立抽取 1,000 次樣本並計算平均</td>
+            </tr>
+            <tr>
+              <td>亂數種子 (Seed)</td>
+              <td>42</td>
+              <td>確保模擬結果具有可重現性</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="results" class="card">
+      <h2>模擬結果與直方圖</h2>
+      <figure class="figure-box">
+        <img src="clt_histogram_zh.png" alt="咖啡廳排隊等待時間樣本平均數直方圖">
+        <figcaption>圖一：n = 5, 15, 30 時各 1,000 組樣本平均數之直方圖比較</figcaption>
+      </figure>
+
+      <h3>我的解讀</h3>
+      <p>
+        對比這三張圖，由左而右分配越來越集中，三張圖的分配中心都是在 5 分鐘附近，而且每組抽樣 5 人為右偏分配，每組抽樣 30 人為常態分配，符合中央極限定理。
+      </p>
+
+      <h3>檔案下載</h3>
+      <ul>
+        <li>模擬程式：<a href="simulate.py" download>simulate.py</a></li>
+        <li>模擬資料：<a href="cafe_wait_simulation.csv" download>cafe_wait_simulation.csv</a></li>
+        <li><a href="https://share.gemini.google/RSqGW65OAjy5" target="_blank" rel="noopener noreferrer">與 AI 的完整對話紀錄</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 AI 輔助學習實驗成果展示 | 使用 GitHub Pages 架設</p>
+    </div>
+  </footer>
+</body>
+</html>
